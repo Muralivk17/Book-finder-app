@@ -1,0 +1,117 @@
+/* ========== SearchForm.css ========== */
+
+.search-form {
+  width: 100%;
+  padding: 2rem 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.search-form .container {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.search-form-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.search-form form {
+  width: 100%;
+}
+
+.search-form-elem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-radius: 50px;
+  padding: 0.5rem 1rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.25s ease;
+  border: 2px solid transparent;
+}
+
+.search-form-elem:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.search-form-elem:focus-within {
+  border-color: #ffb703;
+  box-shadow: 0 0 10px rgba(255, 183, 3, 0.5);
+}
+
+/* ====== Input ====== */
+.form-control {
+  flex: 1;
+  font-size: 1.1rem;
+  padding: 0.8rem 1rem;
+  border: none;
+  outline: none;
+  color: #222;
+  font-weight: 500;
+  background: transparent;
+}
+
+.form-control::placeholder {
+  color: #777;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+/* ====== Search Button ====== */
+button {
+  background: #ffb703;
+  border: none;
+  outline: none;
+  border-radius: 50%;
+  padding: 0.6rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+button:hover {
+  background: #ffa41b;
+  transform: scale(1.1);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* ====== Icon ====== */
+button svg {
+  color: #fff;
+  transition: color 0.3s ease;
+}
+
+button:hover svg {
+  color: #fff;
+}
+
+/* ====== Responsive ====== */
+@media screen and (max-width: 600px) {
+  .search-form {
+    padding: 1.5rem 1rem;
+  }
+
+  .search-form-elem {
+    padding: 0.5rem 0.8rem;
+  }
+
+  .form-control {
+    font-size: 1rem;
+  }
+
+  button {
+    padding: 0.5rem;
+  }
+}

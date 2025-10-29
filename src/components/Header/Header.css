@@ -1,0 +1,167 @@
+/* 🌌 Header.css — Advanced Modern Design */
+
+.holder {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Header container */
+.header {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  background: 
+    linear-gradient(to bottom right, rgba(20, 20, 40, 0.8), rgba(0, 0, 0, 0.8)),
+    url("https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1400&q=80") center/cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  text-align: center;
+  backdrop-filter: blur(2px);
+  padding: 0 1rem;
+}
+
+
+/* Header content */
+.header-content {
+  max-width: 800px;
+  z-index: 2;
+  animation: fadeInUp 1.3s ease;
+}
+
+/* Title */
+.header-title {
+  font-size: 3rem;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 1px;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  animation: slideDown 1.2s ease;
+}
+
+/* Description text */
+.header-text {
+  color: #e0e0e0;
+  margin-bottom: 2rem;
+  max-width: 700px;
+  line-height: 1.6;
+  font-size: 1.1rem;
+  animation: fadeIn 2s ease;
+}
+
+/* Search form positioning */
+.header-content form {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* Search input */
+.search-form-elem input {
+  width: 70%;
+  padding: 0.9rem 1.2rem;
+  border-radius: 50px;
+  border: none;
+  font-size: 1rem;
+  outline: none;
+  color: #222;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.search-form-elem input:focus {
+  transform: scale(1.03);
+  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.2);
+}
+
+/* Search button */
+.search-form-elem button {
+  background: linear-gradient(90deg, #6c63ff, #8a79ff);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  padding: 0.7rem;
+  margin-left: 0.8rem;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.search-form-elem button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 15px rgba(108, 99, 255, 0.5);
+}
+
+/* Overlay effect (optional) */
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 20, 0.3);
+  z-index: 1;
+}
+
+/* ✨ Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header {
+    height: 90vh;
+  }
+
+  .header-title {
+    font-size: 2.2rem;
+  }
+
+  .header-text {
+    font-size: 1rem;
+    padding: 0 1rem;
+  }
+
+  .search-form-elem input {
+    width: 85%;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-title {
+    font-size: 1.8rem;
+  }
+
+  .header-text {
+    font-size: 0.95rem;
+  }
+}

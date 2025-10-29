@@ -1,0 +1,150 @@
+/* ========== Navbar.css ========== */
+
+.navbar {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.navbar.scrolled {
+  background: rgba(0, 0, 0, 0.85);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.navbar-content {
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+}
+
+.brand-and-toggler {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-brand {
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #fff;
+  font-weight: 700;
+  transition: transform 0.3s ease;
+}
+
+.navbar-brand img {
+  width: 45px;
+  height: 45px;
+  object-fit: cover;
+}
+
+.navbar-brand:hover {
+  transform: scale(1.05);
+}
+
+/* ====== Toggler Button ====== */
+.navbar-toggler-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: none;
+  outline: none;
+  transition: transform 0.3s ease;
+}
+
+.navbar-toggler-btn:hover {
+  transform: rotate(90deg);
+}
+
+/* ====== Navbar Collapse ====== */
+.navbar-collapse {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.navbar-collapse.show-navbar-collapse {
+  display: block;
+  position: absolute;
+  top: 80px;
+  right: 0;
+  background: rgba(0, 0, 0, 0.95);
+  width: 100%;
+  padding: 2rem 0;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  animation: fadeInDown 0.3s ease;
+}
+
+.navbar-nav {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-item {
+  list-style: none;
+}
+
+.nav-link {
+  color: #fff;
+  text-decoration: none;
+  letter-spacing: 1px;
+  transition: color 0.3s ease, transform 0.2s ease;
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0%;
+  height: 2px;
+  background: #ffb703;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-link:hover {
+  color: #ffb703;
+  transform: translateY(-2px);
+}
+
+/* ====== Responsive Styles ====== */
+@media screen and (max-width: 992px) {
+  .navbar-toggler-btn {
+    display: block;
+  }
+
+  .navbar-collapse {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .navbar-nav {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+}
+
+/* ====== Animation ====== */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
